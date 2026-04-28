@@ -1,0 +1,839 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bhutan – Complete Country Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0b1220;
+      --accent: #f97316;
+      --accent-soft: #fed7aa;
+      --accent-strong: #fb923c;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --card: #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    header span {
+      font-size: 0.8rem;
+      color: var(--accent-soft);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    nav a:hover {
+      color: #f9fafb;
+      border-color: rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 3.5rem;
+    }
+
+    /* HERO WITH MOUNTAINS IMAGE */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+      align-items: center;
+    }
+
+    .hero-text h2 {
+      margin: 0 0 0.6rem;
+      font-size: 2.2rem;
+    }
+
+    .hero-text p {
+      margin: 0.3rem 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+
+    .hero-mountains {
+      border-radius: 1.2rem;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .hero-mountains-image {
+      height: 260px;
+      background:
+        linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.15)),
+        url("bhutan-mountains-hero.jpg") center/cover no-repeat;
+      /* Replace with your own mountains image file */
+    }
+
+    .hero-mountains-text {
+      padding: 1.4rem 1.6rem 1.6rem;
+    }
+
+    .hero-mountains-text h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.2rem;
+      color: var(--accent-soft);
+    }
+
+    .hero-mountains-text p {
+      margin: 0.2rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pill-row {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.75rem;
+      color: var(--accent-soft);
+    }
+
+    /* SECTION LAYOUT */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      margin: 0 0 0.6rem;
+      font-size: 1.5rem;
+    }
+
+    .section-sub {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 900px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 0.9rem;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: var(--accent-soft);
+    }
+
+    .card p {
+      margin: 0.25rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      margin: 0.4rem 0 0.2rem;
+      padding-left: 1.1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card li + li {
+      margin-top: 0.2rem;
+    }
+
+    .highlight {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* SECOND MOUNTAIN IMAGE STRIP */
+    .mountain-strip {
+      margin-top: 2rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: #020617;
+    }
+
+    .mountain-strip-image {
+      height: 200px;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.55), rgba(0,0,0,0.1)),
+        url("bhutan-mountains-valley.jpg") center/cover no-repeat;
+      /* Replace with your own mountains image file */
+    }
+
+    .mountain-strip-text {
+      padding: 1rem 1.3rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #020617;
+      padding: 1.4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      nav {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-inline: 1.1rem;
+      }
+      .hero-mountains-image {
+        height: 220px;
+      }
+      .mountain-strip-image {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Bhutan Country Guide</h1>
+      <span>Land of the Thunder Dragon · Study & Travel Edition</span>
+    </div>
+    <nav>
+      <a href="#language">Language</a>
+      <a href="#currency-visa">Currency & Visa</a>
+      <a href="#culture">Culture</a>
+      <a href="#cuisine">Cuisine</a>
+      <a href="#geography">Geography</a>
+      <a href="#politics">Politics</a>
+      <a href="#safety">Safety</a>
+      <a href="#transport">Transport</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO WITH MOUNTAIN IMAGE -->
+    <section class="hero" id="overview">
+      <div class="hero-text">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          Bhutan · Overview · Essentials
+        </div>
+        <h2>Before You Travel to Bhutan</h2>
+        <p>
+          Bhutan is a small Himalayan kingdom known for its dramatic mountains, Buddhist monasteries,
+          and its unique focus on <span class="highlight">Gross National Happiness</span> instead of only economic growth.
+        </p>
+        <p>
+          This page is designed as a complete, student‑friendly guide. It walks you through language,
+          money, visas, culture, food, geography, politics, safety, and transportation so you can
+          understand not just how to visit Bhutan, but how people live and think there.
+        </p>
+        <p>
+          As you read, imagine yourself walking through high mountain valleys, hearing temple bells,
+          and seeing prayer flags fluttering in the wind. The more you understand these details,
+          the easier it becomes to respect local customs and connect with people.
+        </p>
+      </div>
+
+      <aside class="hero-mountains">
+        <div class="hero-mountains-image"></div>
+        <div class="hero-mountains-text">
+          <h3>Mountains of Bhutan</h3>
+          <p>
+            Bhutan lies in the Eastern Himalayas. Snow‑capped peaks, deep river valleys, and dense forests
+            cover most of the country. Many Bhutanese communities are built on steep hillsides, and
+            mountain passes connect regions like natural gateways.
+          </p>
+          <p>
+            These mountains are not just scenery—they influence climate, transportation, politics,
+            and even spirituality. Many sacred sites are located on cliffs or high ridges, symbolizing
+            closeness to the divine.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Eastern Himalayas</span>
+            <span class="pill">Snow‑capped peaks</span>
+            <span class="pill">Deep valleys</span>
+            <span class="pill">Sacred landscapes</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- LANGUAGE SECTION -->
+    <section id="language">
+      <h2 class="section-title">Language(s) and Basic Phrases</h2>
+      <p class="section-sub">
+        The national language of Bhutan is <span class="highlight">Dzongkha</span>, but English is widely used in schools,
+        government, and tourism. In addition, many Bhutanese speak regional languages and dialects at home.
+        Learning a few Dzongkha phrases shows respect and can make interactions warmer and more personal.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Main Languages in Bhutan</h3>
+          <p>
+            Bhutan is linguistically diverse. While Dzongkha is the official language, there are many
+            other languages spoken across different valleys and regions.
+          </p>
+          <ul>
+            <li><strong>Dzongkha:</strong> Official national language, used in government and many schools.</li>
+            <li><strong>English:</strong> Widely used in education, administration, and tourism.</li>
+            <li><strong>Regional languages:</strong> Such as Sharchopkha, Nepali, and others in different areas.</li>
+          </ul>
+          <p class="note">
+            For most visitors, English is enough to communicate in hotels, restaurants, and tourist sites,
+            but locals appreciate any effort to use Dzongkha greetings.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Useful Dzongkha Phrases</h3>
+          <p>
+            Adding “‑la” at the end of a phrase makes it more polite. Try these when greeting people,
+            thanking them, or saying goodbye.
+          </p>
+          <ul>
+            <li><strong>Hello:</strong> Kuzuzangpo‑la</li>
+            <li><strong>Thank you:</strong> Kadrinche‑la</li>
+            <li><strong>Yes:</strong> Inn</li>
+            <li><strong>No:</strong> Men</li>
+            <li><strong>How are you?</strong> Kuzuzangpo‑la? (also used as a polite greeting)</li>
+            <li><strong>Goodbye / See you again:</strong> Log jay gay</li>
+          </ul>
+          <p class="note">
+            Even if your pronunciation is not perfect, trying these phrases often makes people smile
+            and can start a friendly conversation.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Communicating with Locals</h3>
+          <p>
+            In cities like Thimphu and Paro, many people speak English, especially younger generations
+            and those working in tourism. In rural villages, older people may be more comfortable in
+            Dzongkha or local languages.
+          </p>
+          <ul>
+            <li>Speak slowly and clearly when using English.</li>
+            <li>Use simple sentences and avoid slang.</li>
+            <li>Be patient and polite if someone does not understand immediately.</li>
+          </ul>
+          <p>
+            Communication is not only about words—smiles, gestures, and respectful body language
+            are just as important.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRENCY + VISA SECTION -->
+    <section id="currency-visa">
+      <h2 class="section-title">Currency and Visa Requirements</h2>
+      <p class="section-sub">
+        Bhutan carefully manages tourism to protect its culture and environment. Understanding the local
+        currency and visa rules is essential for planning a realistic and respectful trip.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Currency: Ngultrum (BTN)</h3>
+          <p>
+            The official currency of Bhutan is the <span class="highlight">Ngultrum (BTN)</span>. It is pegged to the Indian
+            Rupee, which means their values are linked. In many places, Indian Rupees are also accepted,
+            especially smaller denominations.
+          </p>
+          <ul>
+            <li>Ngultrum is used for everyday purchases like food, transport, and small shops.</li>
+            <li>ATMs are mostly found in larger towns such as Thimphu and Paro.</li>
+            <li>Credit cards may be accepted in some hotels and tourist‑oriented shops, but not everywhere.</li>
+            <li>It is wise to carry enough cash when traveling to rural areas or remote valleys.</li>
+          </ul>
+          <p>
+            Exchange rates can change, so travelers usually check them online or at banks before exchanging
+            money. Keeping a mix of small and medium‑value notes makes paying for taxis, snacks, and tips easier.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Visa Requirements and Documentation</h3>
+          <p>
+            Most foreign visitors need a visa to enter Bhutan. Typically, visas are arranged in advance
+            through a licensed Bhutanese tour operator or an approved international travel partner.
+          </p>
+          <ul>
+            <li>Tourists usually book a package that includes accommodation, transport, and a guide.</li>
+            <li>Many visitors pay a <span class="highlight">Sustainable Development Fee (SDF)</span> per night, which supports
+                education, healthcare, and environmental protection.</li>
+            <li>Flights commonly arrive via Paro International Airport, one of the world’s most scenic airports.</li>
+            <li>Travelers must have a valid passport, often with at least six months of remaining validity.</li>
+          </ul>
+          <p class="note">
+            Visa rules can change, so it is important to check the latest information on official Bhutan
+            government or tourism websites before planning a trip.
+          </p>
+        </div>
+      </div>
+
+      <div class="mountain-strip">
+        <div class="mountain-strip-image"></div>
+        <div class="mountain-strip-text">
+          Bhutan’s strict tourism policies are partly designed to protect fragile mountain ecosystems.
+          Limiting visitor numbers and charging a development fee helps the country preserve forests,
+          rivers, and high‑altitude habitats that are easily damaged by mass tourism.
+        </div>
+      </div>
+    </section>
+
+    <!-- CULTURE AND CUSTOMS -->
+    <section id="culture">
+      <h2 class="section-title">Culture, Customs, and Social Norms</h2>
+      <p class="section-sub">
+        Bhutan’s culture is deeply influenced by Vajrayana Buddhism. Respect for elders, religious sites,
+        and the natural environment is central. Visitors who understand basic customs are more likely
+        to be welcomed warmly and avoid accidental disrespect.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Traditional Greetings and Respect</h3>
+          <p>
+            Greetings in Bhutan are often gentle and calm. A common respectful gesture is to slightly bow
+            the head and bring the hands together at the chest, especially in formal or religious settings.
+          </p>
+          <ul>
+            <li>Use “Kuzuzangpo‑la” as a polite greeting when meeting someone.</li>
+            <li>Address older people and monks with extra respect and a calm tone.</li>
+            <li>When giving or receiving important items, use both hands.</li>
+          </ul>
+          <p>
+            Loud voices, aggressive gestures, or overly casual behavior can feel out of place in Bhutan,
+            especially near temples and monasteries.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Clothing and Religious Sites</h3>
+          <p>
+            Bhutanese people often wear traditional clothing: the <span class="highlight">gho</span> for men and the
+            <span class="highlight">kira</span> for women. Visitors are not required to wear these, but modest dress is
+            expected, especially in religious or official places.
+          </p>
+          <ul>
+            <li>Cover shoulders and knees when visiting temples, dzongs, or government buildings.</li>
+            <li>Remove hats and sunglasses before entering religious spaces.</li>
+            <li>Walk clockwise around stupas and religious monuments as a sign of respect.</li>
+            <li>Do not sit on or step over religious objects, texts, or prayer flags.</li>
+          </ul>
+          <p class="note">
+            Photography may be restricted inside some temples. Always ask your guide or a local before
+            taking photos in sensitive areas.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Important Cultural Practices</h3>
+          <p>
+            Many Bhutanese festivals, called <span class="highlight">tsechus</span>, feature masked dances, music, and
+            colorful costumes. These events are not just performances; they are religious rituals meant
+            to teach Buddhist stories and bring blessings to the community.
+          </p>
+          <ul>
+            <li>Festivals often take place in dzong courtyards and can last several days.</li>
+            <li>People wear their best traditional clothes and gather with family and friends.</li>
+            <li>Respectful behavior—no pushing, shouting, or blocking others’ views—is expected.</li>
+          </ul>
+          <p>
+            Overall, Bhutanese culture values harmony, humility, and balance. Visitors who move slowly,
+            listen carefully, and show curiosity usually have very positive experiences.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUISINE -->
+    <section id="cuisine">
+      <h2 class="section-title">Cuisine and Food Etiquette</h2>
+      <p class="section-sub">
+        Bhutanese cuisine is known for its love of chilies and cheese. Many dishes are warming and hearty,
+        designed for life in cool mountain climates. Eating together is an important social activity,
+        and food is often shared family‑style.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Signature Dishes</h3>
+          <ul>
+            <li><strong>Ema Datshi:</strong> The national dish, made from chilies cooked in a rich cheese sauce.
+                It can be very spicy for visitors.</li>
+            <li><strong>Kewa Datshi:</strong> Potatoes with cheese and chilies, milder but still flavorful.</li>
+            <li><strong>Shamu Datshi:</strong> Mushrooms cooked with cheese, often served with rice.</li>
+            <li><strong>Red Rice:</strong> A nutty‑tasting rice grown in Bhutan’s valleys, served with many meals.</li>
+          </ul>
+          <p>
+            Vegetables, lentils, and meat dishes (such as beef or pork) are also common, depending on the region
+            and season. Many meals are simple but filling, built around rice and side dishes.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Food Etiquette</h3>
+          <p>
+            Bhutanese dining customs emphasize respect and gratitude. Food is considered a blessing, and wasting
+            it is discouraged.
+          </p>
+          <ul>
+            <li>Try to finish what you put on your plate.</li>
+            <li>In homes, you may be offered tea or snacks—accepting is usually seen as polite.</li>
+            <li>Eat calmly and avoid talking with your mouth full.</li>
+            <li>Follow your host’s lead on when to start and finish eating.</li>
+          </ul>
+          <p class="note">
+            If you cannot handle very spicy food, it is okay to politely explain this to your guide or host
+            so they can suggest milder options.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Tea, Hospitality, and Daily Life</h3>
+          <p>
+            Tea plays an important role in Bhutanese hospitality. You may be offered butter tea or sweet tea
+            when visiting homes or monasteries.
+          </p>
+          <ul>
+            <li>Accepting tea is a sign of respect and openness.</li>
+            <li>Even if you only drink a little, it shows appreciation for the gesture.</li>
+            <li>Snacks such as puffed rice or biscuits may be served alongside tea.</li>
+          </ul>
+          <p>
+            Sharing food and drink is one of the easiest ways to connect with people and learn about daily
+            life in Bhutan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEOGRAPHY -->
+    <section id="geography">
+      <h2 class="section-title">Geography, Climate, and Nearby Countries</h2>
+      <p class="section-sub">
+        Bhutan is a landlocked country in the Eastern Himalayas. Its geography ranges from subtropical plains
+        in the south to high alpine peaks in the north. These dramatic changes in altitude create many
+        different climates and ecosystems within a relatively small area.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Climate and Terrain</h3>
+          <p>
+            The southern part of Bhutan is warmer and more humid, with subtropical forests. As you travel north,
+            the land rises into hills, valleys, and finally high mountains with snow‑covered peaks.
+          </p>
+          <ul>
+            <li>High Himalayan peaks in the north, some over 7,000 meters.</li>
+            <li>Cooler temperate climate in central valleys where many towns are located.</li>
+            <li>Warmer subtropical climate in the southern lowlands.</li>
+            <li>Monsoon rains can affect roads and travel during certain months.</li>
+          </ul>
+          <p>
+            The best travel seasons are often spring and autumn, when skies are clearer and temperatures
+            are moderate. These seasons are popular for trekking and mountain views.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Location and Neighboring Countries</h3>
+          <p>
+            Bhutan is located between two large neighbors:
+          </p>
+          <ul>
+            <li><strong>South, East, and West:</strong> India</li>
+            <li><strong>North:</strong> China (Tibet region)</li>
+          </ul>
+          <p>
+            Because Bhutan is landlocked, it has no coastline. Its borders and mountain passes have historically
+            limited outside influence, which helped preserve its culture and environment.
+          </p>
+          <p>
+            The country’s position between India and China also shapes its foreign policy and security
+            decisions, as it carefully balances relationships with both neighbors while protecting its
+            sovereignty.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLITICS AND INTERNATIONAL RELATIONS -->
+    <section id="politics">
+      <h2 class="section-title">Politics, Government, and Relations with the U.S. and China</h2>
+      <p class="section-sub">
+        Bhutan is a <span class="highlight">constitutional monarchy</span> with a parliamentary democracy. The King is highly
+        respected and plays a guiding role in national decisions, especially those related to culture,
+        environment, and long‑term development.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Political System</h3>
+          <p>
+            Bhutan transitioned from an absolute monarchy to a constitutional monarchy in the 21st century.
+            Today, it has an elected parliament and a written constitution that outlines citizens’ rights
+            and the responsibilities of the government.
+          </p>
+          <ul>
+            <li>The King serves as head of state and a symbol of unity.</li>
+            <li>An elected Prime Minister leads the government.</li>
+            <li>Parliament includes a National Assembly and a National Council.</li>
+            <li>Policies often focus on balancing modernization with cultural and environmental protection.</li>
+          </ul>
+          <p>
+            One of Bhutan’s most famous ideas is <span class="highlight">Gross National Happiness (GNH)</span>, a development
+            philosophy that measures progress not only by economic growth but also by well‑being, culture,
+            good governance, and environmental health.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Relations with the U.S. and China</h3>
+          <p>
+            Bhutan maintains a cautious and independent foreign policy. It has especially close ties with
+            India, which supports many of its development projects and provides economic and security
+            cooperation.
+          </p>
+          <ul>
+            <li><strong>Relations with China:</strong> Limited and sensitive, mainly due to unresolved border issues
+                and the need to protect Bhutan’s territorial integrity.</li>
+            <li><strong>Relations with the United States:</strong> Friendly, focusing on development, education,
+                environmental protection, and cultural exchange.</li>
+            <li>Bhutan and the U.S. do not have full embassies in each other’s capitals, but they cooperate
+                through international organizations and programs.</li>
+          </ul>
+          <p>
+            Overall, Bhutan’s foreign policy aims to protect its sovereignty, culture, and environment while
+            engaging with the world in a careful and selective way.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section id="safety">
+      <h2 class="section-title">Safety Concerns and Precautions</h2>
+      <p class="section-sub">
+        Bhutan is generally considered a safe country with low crime rates. However, the mountain environment,
+        road conditions, and limited medical facilities in remote areas mean that travelers should still
+        take precautions.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>General Safety</h3>
+          <p>
+            Violent crime against tourists is rare, and many visitors describe Bhutan as peaceful and calm.
+            Still, basic common‑sense safety habits are important.
+          </p>
+          <ul>
+            <li>Keep valuables like passports and money in a secure place.</li>
+            <li>Do not leave bags unattended in public areas.</li>
+            <li>Follow your guide’s advice about where it is safe to walk, especially at night.</li>
+          </ul>
+          <p>
+            Respecting local laws and customs also contributes to safety. Disrespectful behavior at religious
+            sites or ignoring rules can create tension or lead to fines.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Health and Environment</h3>
+          <p>
+            The main safety challenges in Bhutan are related to altitude, steep terrain, and limited medical
+            facilities in rural areas.
+          </p>
+          <ul>
+            <li>Walk slowly and rest often if you are not used to high altitudes.</li>
+            <li>Stay hydrated and dress in layers to handle changing temperatures.</li>
+            <li>In case of serious illness or injury, evacuation to a larger hospital may be necessary.</li>
+          </ul>
+          <p class="note">
+            Many travelers purchase travel insurance that covers medical evacuation, especially if they plan
+            to trek or visit remote regions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPORTATION -->
+    <section id="transport">
+      <h2 class="section-title">Transportation and Traffic Rules</h2>
+      <p class="section-sub">
+        Because of Bhutan’s mountainous terrain, roads are often narrow, winding, and slow. Distances that
+        look short on a map can take many hours to travel by car or bus. Understanding transportation options
+        helps set realistic expectations.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Public and Private Transport</h3>
+          <p>
+            Most visitors travel with a tour operator that provides a car and driver. This is partly because
+            tourism regulations often require visitors to be accompanied by licensed guides.
+          </p>
+          <ul>
+            <li>Private vehicles with drivers are common for tourists.</li>
+            <li>Public buses connect major towns but can be crowded and slow.</li>
+            <li>Domestic flights may operate between certain cities, depending on weather and demand.</li>
+          </ul>
+          <p>
+            Road trips in Bhutan can be long but scenic, with views of valleys, rivers, and villages.
+            Patience is important, as road construction or landslides can cause delays.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Traffic Rules and Road Safety</h3>
+          <p>
+            Bhutan follows left‑side driving, similar to India and some other countries.
+          </p>
+          <ul>
+            <li>Traffic drives on the <span class="highlight">left</span> side of the road.</li>
+            <li>Seatbelts are recommended whenever available.</li>
+            <li>Roads can be steep, narrow, and affected by landslides during the monsoon season.</li>
+            <li>Drivers use horns on blind curves to signal their presence.</li>
+          </ul>
+          <p>
+            If you are prone to motion sickness, it is wise to bring medication for long, winding drives.
+            Listening to your guide and driver about safe behavior on the road is essential.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Bhutan Comprehensive Guide · Created for learning, research, and travel planning. Always verify current
+    rules and conditions before you go.
+  </footer>
+</body>
+</html>
+```
